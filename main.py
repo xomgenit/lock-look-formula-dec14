@@ -1,5 +1,7 @@
 import os
 
+OUT = "/output/entry.txt"
+
 ENTRY = """LOCK LOOK-Mira:6 heads tall,round face,amber eyes,bob #2B2118,teal hoodie #0E7C7B,cream scarf #F2E6C9,coral shoes #FF6B57.
 1 SHEET:front/3-4/profile+6 expressions+4 poses,white bg;crop face+body refs.Anchor verbatim every prompt:'Mira,round face,amber eyes,bob,teal hoodie,cream scarf,6-head'.Never edit.
 2 TEMPLATE:'[anchor][action:1 verb][cam:35mm eye-level push-in][light:window-left 4500K][style:3D clay]--neg extra fingers,face morph,text'.3-5s/shot.
@@ -10,8 +12,8 @@ FIX drift:face-ref0.95,less motion;flicker:denoise0.25;voice:same ID/seed;outfit
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
 
